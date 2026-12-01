@@ -1,93 +1,68 @@
-<div class="container-fluid mt-4">
-  <h2 class="mb-4 fw-bold" style="color: #36454F;">
-    <i class="bi bi-speedometer2"></i> Dashboard Atelier
-  </h2>
+<div class="container-fluid dashboard-page">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <div class="text-uppercase small fw-bold mb-1" style="color:#8795a6;letter-spacing:1.2px">VUE D'ENSEMBLE</div>
+      <h2 class="mb-1 fw-bold"><i class="bi bi-grid-1x2-fill me-2 text-primary"></i>Dashboard Atelier</h2>
+      <p class="text-muted mb-0">Suivi de l'activité et des interventions de votre atelier.</p>
+    </div>
+  </div>
 
-  <div class="row mb-4">
-    <div class="col-md-4 mb-3">
-      <div class="card text-white h-100 shadow-sm" style="background-color: #f39c12;">
-        <div class="card-body">
-          <h6 class="card-title text-uppercase fw-bold">Reçues Aujourd'hui</h6>
-          <h1 class="display-4 fw-bold">{{ stats.recuesAujourdhui }}</h1>
-        </div>
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl">
+      <div class="stat-card h-100" style="border-left-color:#e58a3a">
+        <div class="d-flex justify-content-between align-items-center mb-3"><span class="stat-label">Reçues aujourd'hui</span><i class="bi bi-inbox fs-4" style="color:#e58a3a"></i></div>
+        <div class="stat-value">{{ stats.recuesAujourdhui }}</div>
+        <div class="small text-muted mt-1">Nouvelles prises en charge</div>
       </div>
     </div>
-
-    <div class="col-md-4 mb-3">
-      <div class="card text-white h-100 shadow-sm" style="background-color: #f39c12;">
-        <div class="card-body">
-          <h6 class="card-title text-uppercase fw-bold">En Diagnostic</h6>
-          <h1 class="display-4 fw-bold">{{ stats.enDiagnostic }}</h1>
-        </div>
+    <div class="col-12 col-sm-6 col-xl">
+      <div class="stat-card h-100" style="border-left-color:#d99a32">
+        <div class="d-flex justify-content-between align-items-center mb-3"><span class="stat-label">En diagnostic</span><i class="bi bi-search fs-4" style="color:#d99a32"></i></div>
+        <div class="stat-value">{{ stats.enDiagnostic }}</div>
+        <div class="small text-muted mt-1">Analyse technique en cours</div>
       </div>
     </div>
-
-    <div class="col-md-4 mb-3">
-      <div class="card text-white h-100 shadow-sm" style="background-color: #007bff;">
-        <div class="card-body">
-          <h6 class="card-title text-uppercase fw-bold">En Réparation</h6>
-          <h1 class="display-4 fw-bold">{{ stats.enReparation }}</h1>
-        </div>
+    <div class="col-12 col-sm-6 col-xl">
+      <div class="stat-card h-100" style="border-left-color:#397db4">
+        <div class="d-flex justify-content-between align-items-center mb-3"><span class="stat-label">En réparation</span><i class="bi bi-tools fs-4" style="color:#397db4"></i></div>
+        <div class="stat-value">{{ stats.enReparation }}</div>
+        <div class="small text-muted mt-1">Travaux en atelier</div>
       </div>
     </div>
-
-    <div class="col-md-6 mb-3">
-      <div class="card text-white h-100 shadow-sm" style="background-color: #28a745;">
-        <div class="card-body d-flex justify-content-between align-items-center">
-          <div>
-            <h6 class="card-title text-uppercase fw-bold">Terminées (En attente restitution)</h6>
-            <h1 class="display-4 fw-bold mb-0">{{ stats.terminees }}</h1>
-          </div>
-          <i class="bi bi-check-circle" style="font-size: 3rem; opacity: 0.5;"></i>
-        </div>
+    <div class="col-12 col-sm-6 col-xl">
+      <div class="stat-card h-100" style="border-left-color:#329568">
+        <div class="d-flex justify-content-between align-items-center mb-3"><span class="stat-label">Terminées</span><i class="bi bi-check-circle fs-4" style="color:#329568"></i></div>
+        <div class="stat-value">{{ stats.terminees }}</div>
+        <div class="small text-muted mt-1">En attente de restitution</div>
       </div>
     </div>
-
-    <div class="col-md-6 mb-3">
-      <div class="card text-white h-100 shadow-sm" style="background-color: #dc3545;">
-        <div class="card-body d-flex justify-content-between align-items-center">
-          <div>
-            <h6 class="card-title text-uppercase fw-bold">Retards de Restitution</h6>
-            <h1 class="display-4 fw-bold mb-0">{{ stats.retards }}</h1>
-          </div>
-          <i class="bi bi-exclamation-triangle" style="font-size: 3rem; opacity: 0.5;"></i>
-        </div>
+    <div class="col-12 col-sm-6 col-xl">
+      <div class="stat-card h-100" style="border-left-color:#d9534f">
+        <div class="d-flex justify-content-between align-items-center mb-3"><span class="stat-label">Retards</span><i class="bi bi-exclamation-triangle fs-4" style="color:#d9534f"></i></div>
+        <div class="stat-value">{{ stats.retards }}</div>
+        <div class="small text-muted mt-1">Restitutions en retard</div>
       </div>
     </div>
   </div>
 
-  <div class="row">
-    <div class="col-12">
-      <div class="card shadow-sm border-0">
-        <div class="card-header text-white" style="background-color: #36454F;">
-          <h6 class="mb-0 fw-bold"><i class="bi bi-person-workspace"></i> Charge par Mécanicien (Actives)</h6>
-        </div>
-        <div class="card-body p-0">
-          <table class="table table-hover table-striped mb-0">
-            <thead class="table-light">
-            <tr>
-              <th class="ps-3">Nom du Mécanicien</th>
-              <th class="text-center">Véhicules en charge</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr *ngFor="let m of chargeMecaniciens">
-              <td class="ps-3 fw-bold">{{ m.nom }}</td>
-              <td class="text-center">
-                  <span class="badge rounded-pill" style="background-color: #007bff; font-size: 14px;">
-                    {{ m.count }}
-                  </span>
-              </td>
-            </tr>
-            <tr *ngIf="chargeMecaniciens.length === 0">
-              <td colspan="2" class="text-center text-muted py-4">
-                <i class="bi bi-cup-hot"></i> Aucun mécanicien n'a de véhicule en cours de réparation.
-              </td>
-            </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+  <div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <div><h5 class="mb-1 fw-bold">Charge par mécanicien</h5><div class="small text-muted">Nombre de véhicules actuellement pris en charge</div></div>
+      <span class="badge rounded-pill px-3 py-2" style="background:#edf3f9;color:#245783">Équipe atelier</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th class="ps-4">Mécanicien</th><th class="text-center">Véhicules en charge</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let m of chargeMecaniciens">
+            <td class="ps-4"><div class="d-flex align-items-center gap-2"><span class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;background:#edf3f9;color:#245783"><i class="bi bi-person-gear"></i></span><strong>{{ m.nom }}</strong></div></td>
+            <td class="text-center"><span class="badge rounded-pill px-3 py-2" style="background:#eaf2fa;color:#245783;font-size:12px">{{ m.count }}</span></td>
+          </tr>
+          <tr *ngIf="chargeMecaniciens.length === 0">
+            <td colspan="2" class="text-center text-muted py-5"><i class="bi bi-clipboard-check fs-3 d-block mb-2"></i>Aucun mécanicien n'a de véhicule en cours de réparation.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
